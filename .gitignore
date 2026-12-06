@@ -8,3 +8,4 @@ dist-jar/
 dist-exe/
 dist-installer/
 dist.*
+/CleanFileTemp.iml
