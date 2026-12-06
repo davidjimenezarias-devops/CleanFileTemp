@@ -1,25 +1,38 @@
 import service.ILimpiadorService;
 import service.WindowsTempLimpiadorService;
 import ui.VentanaPrincipal;
+import java.awt.Color;
 
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 
 /**
- * Clase principal (Composition Root) encargada de instanciar las dependencias
- * concretas, inyectarlas en la interfaz gráfica y arrancar la aplicación
- * de forma segura dentro del hilo de eventos de Swing (EDT).
+ * Clase principal (Composition Root) encargada de configurar el tema visual moderno (Nimbus),
+ * instanciar dependencias y arrancar la aplicación en el hilo de eventos de Swing (EDT).
  */
 public class App {
     public static void main(String[] args) {
+        // Activamos el estilo visual moderno Nimbus incluido en el JDK
+        try {
+
+            // Personalizamos los colores base de Nimbus antes de activarlo
+            UIManager.put("control", new Color(185, 190, 198));    // Gris medio para fondos y paneles
+            UIManager.put("nimbusBase", new Color(70, 80, 95));    // Gris pizarra oscuro para botones y barras
+
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception ignored) {
+            // Si falla, mantiene el tema por defecto del sistema operativo
+        }
+
         SwingUtilities.invokeLater(() -> {
-            // 1. Instanciamos la implementación concreta del servicio para Windows
             ILimpiadorService servicio = new WindowsTempLimpiadorService();
-            
-            // 2. Inyectamos el servicio en la ventana principal
             VentanaPrincipal ventana = new VentanaPrincipal(servicio);
-            
-            // 3. Hacemos visible la interfaz gráfica
             ventana.setVisible(true);
         });
     }
 }
+
