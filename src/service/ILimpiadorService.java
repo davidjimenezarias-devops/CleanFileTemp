@@ -1,19 +1,22 @@
 package service;
 
-import model.*;
+import model.ResultadoLimpieza;
+import model.RutaLimpieza;
 import java.util.List;
 
 /**
- * Contrato que define las operaciones de cualquier servicio de limpieza del sistema.
- * Desacopla la interfaz gráfica de la implementación concreta del sistema operativo
+ * Contrato que define las operaciones de limpieza del sistema y verificación de privilegios.
  */
 public interface ILimpiadorService {
 
     /**
      * Ejecuta la limpieza sobre todas las rutas marcadas por el usuario.
-     *
-     * @param rutasSeleccionadas Lista de enumerados RutaLimpieza seleccionados en la UI.
-     * @return Objeto DTO con el conteo total de archivos borrados, omitidos y el registro detallado.
      */
     ResultadoLimpieza ejecutarLimpieza(List<RutaLimpieza> rutasSeleccionadas);
+
+    /**
+     * Comprueba si la aplicación se está ejecutando con privilegios de Administrador.
+     */
+    boolean esAdministrador();
 }
+
